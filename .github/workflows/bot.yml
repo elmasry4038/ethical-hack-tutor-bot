@@ -2,7 +2,7 @@ name: telegram-bot
 
 on:
   schedule:
-    - cron: "*/5 * * * *"
+    - cron: "*/10 * * * *"
   workflow_dispatch:
 
 # One run at a time: two pollers on the same token fight over getUpdates.
@@ -16,7 +16,7 @@ permissions:
 jobs:
   poll:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 18
     steps:
       - uses: actions/checkout@v4
 
@@ -24,10 +24,10 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Run bot for about 4.5 minutes
+      - name: Poll for about 9 minutes
         env:
           BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
-          BOT_DEADLINE: "260"
+          BOT_DEADLINE: "540"
         run: python3 bot.py
 
       - name: Save user progress
